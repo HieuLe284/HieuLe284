@@ -89,9 +89,7 @@
 
 <div align="center">
 
-<img height="170em" src="https://github-readme-stats.vercel.app/api?username=HieuLe284&show_icons=true&theme=transparent&hide_border=true" alt="HieuLe284's GitHub Stats" />
-<img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=HieuLe284&layout=compact&theme=transparent&hide_border=true" alt="HieuLe284's Top Languages" />
-
+<img height="170" src="https://github-stats-extended.vercel.app/api?username=HieuLe284&show_icons=true&theme=transparent&hide_border=true" alt="HieuLe284's GitHub Stats" />
 </div>
 
 ---
