@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 334" width="680" height="334" role="img" aria-label="C++ Penguin Coding Doodle Meme - HieuLe284">
+  <defs>
+    <linearGradient id="penguinCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="55%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="beakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="laptopSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="screenGlowOk" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="screenGlowErr" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+    </linearGradient>
+
+    <clipPath id="termInner">
+      <rect x="86" y="318" width="468" height="44" />
+    </clipPath>
+
+    <style>
+      .mono {
+        font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 15.5px;
+      }
+
+      /* 9s Master Timeline:
+         0% - 26%  : Type command 1 ($ g++ -O3 main.cpp -o main)
+         26% - 33% : Build OK badge appears
+         35% - 48% : Type command 2 ($ ./main)
+         48% - 53% : Suspense pause after Enter
+         54% - 94% : Segmentation fault (core dumped) + Panic!
+         97% - 100%: Reset */
+
+      .phase-1 {
+        animation: showPhase1 9s infinite;
+      }
+      .phase-2 {
+        opacity: 0;
+        animation: showPhase2 9s infinite;
+      }
+
+      .cmd1-group {
+        animation: showCmd1 9s infinite;
+      }
+      .reveal-cmd1 {
+        animation: typeCmd1 9s infinite;
+      }
+      .ok-badge {
+        opacity: 0;
+        animation: showOkBadge 9s infinite;
+      }
+
+      .cmd2-group {
+        opacity: 0;
+        animation: showCmd2 9s infinite;
+      }
+      .reveal-cmd2 {
+        animation: typeCmd2 9s infinite;
+      }
+
+      .penguin-group {
+        transform-origin: 185px 276px;
+        animation: penguinAct 9s ease-in-out infinite;
+      }
+
+      .type-arm-a {
+        transform-origin: 204px 256px;
+        animation: tapA 0.26s ease-in-out infinite;
+      }
+      .type-arm-b {
+        transform-origin: 196px 260px;
+        animation: tapB 0.26s ease-in-out infinite;
+      }
+
+      .steam-wisp {
+        animation: steamRise 2.4s ease-in-out infinite;
+      }
+
+      .cpp-group {
+        transform-origin: 515px 234px;
+        animation: cppReact 9s ease-in-out infinite;
+      }
+
+      .pupil-move {
+        animation: pupilLook 9s ease-in-out infinite;
+      }
+
+      .sweat-drop {
+        opacity: 0;
+        animation: sweatFall 9s ease-in infinite;
+      }
+
+      .math-float {
+        animation: mathDrift 9s ease-in-out infinite;
+      }
+
+      .cursor-blink {
+        animation: blink 0.65s step-end infinite;
+      }
+
+      .crash-shake {
+        opacity: 0;
+        animation: crashText 9s linear infinite;
+      }
+
+      .nullptr-pop {
+        opacity: 0;
+        transform-origin: 595px 180px;
+        animation: popTag 9s ease-out infinite;
+      }
+
+      @keyframes showPhase1 {
+        0%, 51.5% { opacity: 1; }
+        53.5%, 97% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+
+      @keyframes showPhase2 {
+        0%, 52.5% { opacity: 0; }
+        54.5%, 94% { opacity: 1; }
+        97%, 100% { opacity: 0; }
+      }
+
+      @keyframes showCmd1 {
+        0%, 33% { opacity: 1; }
+        34.5%, 98.5% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+
+      @keyframes typeCmd1 {
+        0%, 2% {
+          transform: translateX(0px);
+          animation-timing-function: steps(24, end);
+        }
+        25%, 34% {
+          transform: translateX(229px);
+          animation-timing-function: step-end;
+        }
+        35%, 100% {
+          transform: translateX(0px);
+        }
+      }
+
+      @keyframes showOkBadge {
+        0%, 25.5% { opacity: 0; }
+        27%, 32.5% { opacity: 1; }
+        34%, 100% { opacity: 0; }
+      }
+
+      @keyframes showCmd2 {
+        0%, 34.5% { opacity: 0; }
+        35.5%, 52% { opacity: 1; }
+        53.5%, 100% { opacity: 0; }
+      }
+
+      @keyframes typeCmd2 {
+        0%, 37% {
+          transform: translateX(0px);
+          animation-timing-function: steps(6, end);
+        }
+        47%, 53% {
+          transform: translateX(59px);
+          animation-timing-function: step-end;
+        }
+        54%, 100% {
+          transform: translateX(0px);
+        }
+      }
+
+      @keyframes penguinAct {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        12%, 24%, 42% { transform: translateY(1.5px) rotate(1.5deg); }
+        18%, 32%, 50% { transform: translateY(-1px) rotate(0deg); }
+        53% { transform: translateY(0px) rotate(0deg); }
+        56% { transform: translateY(-8px) rotate(-5deg); }
+        60% { transform: translateY(0px) rotate(-2deg); }
+        64%, 93% { transform: translateY(0px) rotate(-3deg); }
+      }
+
+      @keyframes tapA {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-4px) rotate(-7deg); }
+      }
+
+      @keyframes tapB {
+        0%, 100% { transform: translateY(-4px) rotate(-7deg); }
+        50% { transform: translateY(0px) rotate(0deg); }
+      }
+
+      @keyframes steamRise {
+        0% { opacity: 0; transform: translateY(4px); }
+        45% { opacity: 0.7; transform: translateY(-2px); }
+        100% { opacity: 0; transform: translateY(-9px); }
+      }
+
+      @keyframes cppReact {
+        0%, 52% { transform: translateY(0px) rotate(0deg); }
+        26% { transform: translateY(-4px) rotate(1deg); }
+        56% { transform: translateY(-12px) rotate(-8deg); }
+        61% { transform: translateY(0px) rotate(6deg); }
+        65% { transform: translateY(-4px) rotate(-4deg); }
+        72%, 93% { transform: translateY(0px) rotate(-4deg); }
+        100% { transform: translateY(0px) rotate(0deg); }
+      }
+
+      @keyframes pupilLook {
+        0%, 50% { transform: translate(0px, 0px); }
+        54%, 64% { transform: translate(-3px, 2px); }
+        69%, 84% { transform: translate(3px, -2px); }
+        90%, 100% { transform: translate(0px, 0px); }
+      }
+
+      @keyframes sweatFall {
+        0%, 54% { opacity: 0; transform: translateY(-6px); }
+        59% { opacity: 1; transform: translateY(0px); }
+        78% { opacity: 1; transform: translateY(10px); }
+        90% { opacity: 0; transform: translateY(18px); }
+        100% { opacity: 0; transform: translateY(-6px); }
+      }
+
+      @keyframes mathDrift {
+        0%, 50% { opacity: 0.9; transform: translateY(0px); }
+        25% { opacity: 1; transform: translateY(-6px); }
+        53%, 97% { opacity: 0; transform: translateY(-12px); }
+        100% { opacity: 0.9; transform: translateY(0px); }
+      }
+
+      @keyframes blink {
+        0%, 55% { opacity: 1; }
+        56%, 100% { opacity: 0; }
+      }
+
+      @keyframes crashText {
+        0%, 52.5% { opacity: 0; transform: translateX(0px); }
+        54% { opacity: 1; transform: translateX(-5px); }
+        55.2% { opacity: 1; transform: translateX(5px); }
+        56.4% { opacity: 1; transform: translateX(-3px); }
+        57.6% { opacity: 1; transform: translateX(3px); }
+        59%, 94% { opacity: 1; transform: translateX(0px); }
+        97%, 100% { opacity: 0; transform: translateX(0px); }
+      }
+
+      @keyframes popTag {
+        0%, 54% { opacity: 0; transform: scale(0.6) rotate(4deg); }
+        59% { opacity: 1; transform: scale(1.06) rotate(-3deg); }
+        64%, 93% { opacity: 1; transform: scale(1) rotate(-2deg); }
+        97%, 100% { opacity: 0; transform: scale(0.6) rotate(4deg); }
+      }
+    </style>
+  </defs>
+
+  <!-- Clean white doodle card -->
+  <rect x="4" y="4" width="672" height="326" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Top bar: GitHub Octocat + URL pill -->
+  <g transform="translate(34, 24)">
+    <circle cx="22" cy="22" r="21" fill="#181717" />
+    <path fill="#ffffff" d="M22 8.5c-7.45 0-13.5 6.05-13.5 13.5 0 5.96 3.87 11.02 9.23 12.81.68.12.92-.29.92-.65 0-.32-.01-1.18-.02-2.31-3.75.82-4.55-1.81-4.55-1.81-.61-1.56-1.5-1.97-1.5-1.97-1.22-.84.09-.82.09-.82 1.35.1 2.06 1.39 2.06 1.39 1.2 2.06 3.15 1.46 3.92 1.12.12-.87.47-1.46.85-1.8-3-.34-6.15-1.5-6.15-6.68 0-1.47.53-2.68 1.39-3.62-.14-.34-.6-1.71.13-3.57 0 0 1.13-.36 3.71 1.38a12.9 12.9 0 0 1 6.76 0c2.58-1.74 3.71-1.38 3.71-1.38.73 1.86.27 3.23.13 3.57.87.94 1.39 2.15 1.39 3.62 0 5.19-3.16 6.33-6.17 6.67.49.42.92 1.24.92 2.5 0 1.81-.02 3.27-.02 3.71 0 .36.24.78.93.65 5.36-1.79 9.22-6.85 9.22-12.81 0-7.45-6.05-13.5-13.5-13.5Z" />
+  </g>
+
+  <rect x="98" y="24" width="546" height="44" rx="13" fill="#ffffff" stroke="#94a3b8" stroke-width="1.7" />
+  <g transform="translate(178, 46)">
+    <circle cx="0" cy="0" r="9.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+    <ellipse cx="0" cy="0" rx="4.5" ry="9.5" fill="none" stroke="#0f172a" stroke-width="1.2" />
+    <line x1="-9.5" y1="0" x2="9.5" y2="0" stroke="#0f172a" stroke-width="1.2" />
+  </g>
+  <text x="198" y="51.5" class="mono" fill="#64748b">https://github.com/HieuLe284</text>
+
+  <g transform="translate(0, -56)">
+  <!-- Floating math formulas between laptop & C++ during Phase 1 -->
+  <g class="math-float" fill="#64748b" font-family="Georgia, serif" font-style="italic">
+    <text x="348" y="218" font-size="19">∫ f(x)dx</text>
+    <text x="352" y="256" font-size="17">O(n log n)</text>
+  </g>
+
+  <!-- Subtle light beam from laptop screen onto penguin -->
+  <polygon class="phase-1" points="292,226 218,210 218,274 282,274" fill="url(#screenGlowOk)" />
+  <polygon class="phase-2" points="292,226 218,210 218,274 282,274" fill="url(#screenGlowErr)" />
+
+  <!-- Cozy Coffee Mug on left side of desk -->
+  <g transform="translate(88, 255)">
+    <g class="steam-wisp" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round">
+      <path d="M 8 -3 Q 5 -8 9 -13" />
+      <path d="M 16 -4 Q 19 -9 15 -14" />
+    </g>
+    <path d="M 22 6 C 29 6, 29 19, 22 19" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+    <rect x="2" y="2" width="21" height="23" rx="4" fill="#fff7ed" stroke="#1e293b" stroke-width="2.2" />
+    <rect x="3.5" y="10" width="18" height="6" fill="#fb923c" />
+  </g>
+
+  <!-- Cute Illustrated Penguin Sitting & Coding -->
+  <g class="penguin-group">
+    <!-- Far/right wing in Phase 1 (typing on keyboard) -->
+    <g class="phase-1">
+      <path class="type-arm-a" d="M 205 250 C 221 251, 236 258, 244 268 C 246 271, 241 275, 235 273 C 225 269, 212 264, 200 262 Z" fill="url(#penguinCoat)" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round" />
+    </g>
+
+    <!-- Back/right wing raised in panic during Phase 2 -->
+    <g class="phase-2">
+      <path d="M 210 245 C 226 234, 238 219, 231 213 C 225 208, 215 220, 206 235 Z" fill="url(#penguinCoat)" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round" />
+    </g>
+
+    <!-- Cute fluffy hair tuft on top -->
+    <path d="M 176 190 Q 173 180 181 183 Q 185 177 189 189" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Sleek chubby penguin head & seated body (3/4 view facing laptop) -->
+    <path d="M 181 189 C 206 189, 220 207, 220 232 C 220 244, 224 257, 222 279 L 146 279 C 142 256, 146 237, 151 224 C 154 202, 165 189, 181 189 Z" fill="url(#penguinCoat)" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round" />
+
+    <!-- Soft white face mask & chubby tummy -->
+    <path d="M 192 203 C 203 198, 215 205, 216 221 C 217 234, 220 250, 218 278 L 166 278 C 162 258, 165 240, 168 228 C 169 211, 180 200, 192 203 Z" fill="#ffffff" />
+
+    <!-- Soft top sheen on penguin head -->
+    <path d="M 164 204 C 168 196, 177 193, 185 194" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+
+    <!-- Cozy blue developer scarf around neck -->
+    <path d="M 150 243 C 167 251, 201 251, 219 242 C 221 247, 220 253, 216 255 C 198 263, 165 262, 148 253 C 147 249, 148 245, 150 243 Z" fill="url(#scarfGrad)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M 154 254 L 143 271 L 154 273 L 163 257 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.1" stroke-linejoin="round" />
+
+    <!-- Soft rosy cheeks -->
+    <ellipse cx="177" cy="231" rx="5.5" ry="3" fill="#fda4af" opacity="0.8" />
+    <ellipse cx="212" cy="231" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.8" />
+
+    <!-- Phase 1: Focused happy coding eyes & cute beak -->
+    <g class="phase-1">
+      <circle cx="185" cy="219" r="4.6" fill="#0f172a" />
+      <circle cx="186.6" cy="217.4" r="1.6" fill="#ffffff" />
+      <circle cx="206" cy="219" r="4.2" fill="#0f172a" />
+      <circle cx="207.4" cy="217.5" r="1.4" fill="#ffffff" />
+      <path d="M 192 225 Q 202 221 212 227 Q 202 235 192 229 Z" fill="url(#beakGrad)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+      <path d="M 194 228 Q 202 231 209 228" fill="none" stroke="#b45309" stroke-width="1.3" stroke-linecap="round" />
+    </g>
+
+    <!-- Phase 2: Wide shocked eyes & open beak -->
+    <g class="phase-2">
+      <circle cx="184" cy="218" r="6.4" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" />
+      <circle cx="186" cy="218" r="2.1" fill="#0f172a" />
+      <circle cx="205" cy="218" r="5.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" />
+      <circle cx="207" cy="218" r="2" fill="#0f172a" />
+      <path d="M 191 226 Q 201 221 211 227 L 207 238 Q 199 241 192 236 Z" fill="url(#beakGrad)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+      <ellipse cx="200" cy="232.5" rx="4.2" ry="3.4" fill="#991b1b" />
+      <line x1="158" y1="184" x2="148" y2="173" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="180" y1="176" x2="180" y2="164" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="201" y1="181" x2="209" y2="170" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    <!-- Near/left wing in Phase 1 (actively typing on keyboard) -->
+    <g class="phase-1">
+      <path class="type-arm-b" d="M 166 254 C 186 256, 212 262, 232 271 C 235 273, 231 278, 224 277 C 204 273, 180 269, 162 264 Z" fill="url(#penguinCoat)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
+    </g>
+
+    <!-- Near/left wing thrown up in Phase 2 panic -->
+    <g class="phase-2">
+      <path d="M 152 248 C 134 236, 128 219, 138 214 C 145 211, 152 224, 158 240 Z" fill="url(#penguinCoat)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
+    </g>
+
+    <!-- Animated sweat drop -->
+    <path class="sweat-drop" d="M 153 200 C 158 208, 159 214, 153 214 C 147 214, 148 208, 153 200 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" />
+  </g>
+
+  <!-- Sleek Laptop on Desk (angled facing penguin) -->
+  <g>
+    <path d="M 226 274 L 304 274 L 300 280 L 222 280 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+    <g class="phase-1" stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
+      <line x1="248" y1="265" x2="245" y2="259" />
+      <line x1="258" y1="263" x2="259" y2="257" />
+    </g>
+    <path d="M 294 276 L 310 222 C 311 219, 315 219, 317 221 L 323 223 L 306 279 Z" fill="url(#laptopSilver)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
+    <line class="phase-1" x1="292" y1="273" x2="307" y2="223" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+    <line class="phase-2" x1="292" y1="273" x2="307" y2="223" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="311" cy="249" r="3" fill="#64748b" />
+    <g class="phase-2" transform="translate(316, 206)">
+      <circle cx="0" cy="0" r="11" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+      <text x="0" y="5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#dc2626">!</text>
+    </g>
+  </g>
+
+  <!-- Clean Desk Top & Shadow -->
+  <ellipse cx="212" cy="295" rx="134" ry="4.5" fill="#e2e8f0" opacity="0.7" />
+  <rect x="74" y="279" width="276" height="10" rx="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.4" />
+
+  <!-- Right character: Classic C++ Hexagon with Googly Comic Eyes! -->
+  <g class="cpp-group">
+    <polygon points="515,189 554,211.5 554,256.5 515,279 476,256.5 476,211.5" fill="#659AD2" />
+    <polygon points="515,234 554,211.5 554,256.5 515,279" fill="#00599C" />
+    <polygon points="515,234 554,256.5 515,279 476,256.5" fill="#004482" />
+    <path d="M 532.2 222 A 21 21 0 1 0 532.2 246 L 524 240.3 A 11 11 0 1 1 524 227.7 Z" fill="#ffffff" />
+    <g fill="#ffffff">
+      <rect x="529" y="231.5" width="9" height="2.8" />
+      <rect x="532.1" y="228.4" width="2.8" height="9" />
+      <rect x="541" y="231.5" width="9" height="2.8" />
+      <rect x="544.1" y="228.4" width="2.8" height="9" />
+    </g>
+
+    <g transform="translate(476, 184)">
+      <ellipse cx="0" cy="0" rx="10" ry="13.5" fill="#ffffff" stroke="#0f172a" stroke-width="3.2" />
+      <ellipse cx="22" cy="0" rx="10" ry="13.5" fill="#ffffff" stroke="#0f172a" stroke-width="3.2" />
+      <g class="pupil-move">
+        <ellipse cx="-2" cy="1" rx="4.5" ry="6.5" fill="#0f172a" />
+        <ellipse cx="20" cy="1" rx="4.5" ry="6.5" fill="#0f172a" />
+        <circle cx="-3.5" cy="-1.5" r="1.5" fill="#ffffff" />
+        <circle cx="18.5" cy="-1.5" r="1.5" fill="#ffffff" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Cheeky nullptr pop-out tag on Phase 2 -->
+  <g class="nullptr-pop">
+    <rect x="566" y="166" width="84" height="30" rx="9" fill="#fef2f2" stroke="#f87171" stroke-width="1.8" />
+    <text x="608" y="186" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#dc2626">nullptr</text>
+  </g>
+
+  <!-- Bottom Terminal Command Bar -->
+  <rect x="28" y="314" width="624" height="52" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+  <rect x="44" y="326" width="32" height="28" rx="5" fill="#334155" />
+  <polyline points="52,335 58,340 52,345" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="61" y1="346" x2="69" y2="346" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" />
+
+  <!-- Step 1: Type out "$ g++ -O3 main.cpp -o main" character-by-character -> OK -->
+  <g class="cmd1-group">
+    <g clip-path="url(#termInner)">
+      <text x="90" y="345" class="mono" fill="#16a34a" font-weight="700">$</text>
+      <text x="108" y="345" textLength="226" lengthAdjust="spacing" class="mono" fill="#475569">g++ -O3 main.cpp -o main</text>
+      <g class="reveal-cmd1">
+        <rect x="108" y="324" width="236" height="32" fill="#ffffff" />
+        <rect x="108" y="331" width="9" height="18" rx="1.5" fill="#22c55e" class="cursor-blink" />
+      </g>
+    </g>
+    <g class="ok-badge">
+      <rect x="562" y="327" width="76" height="26" rx="7" fill="#dcfce7" />
+      <text x="600" y="344" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#15803d">OK ✓</text>
+    </g>
+  </g>
+
+  <!-- Step 2: Type out "$ ./main" character-by-character -->
+  <g class="cmd2-group" clip-path="url(#termInner)">
+    <text x="90" y="345" class="mono" fill="#16a34a" font-weight="700">$</text>
+    <text x="108" y="345" textLength="56" lengthAdjust="spacing" class="mono" fill="#475569">./main</text>
+    <g class="reveal-cmd2">
+      <rect x="108" y="324" width="68" height="32" fill="#ffffff" />
+      <rect x="108" y="331" width="9" height="18" rx="1.5" fill="#22c55e" class="cursor-blink" />
+    </g>
+  </g>
+
+  <!-- Step 3: Crash output -->
+  <g class="crash-shake">
+    <text x="90" y="345" class="mono" font-weight="700" fill="#dc2626">Segmentation fault (core dumped)</text>
+    <rect x="546" y="327" width="92" height="26" rx="7" fill="#fee2e2" />
+    <text x="592" y="344" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#b91c1c">exit 139</text>
+  </g>
+  </g>
+</svg>
